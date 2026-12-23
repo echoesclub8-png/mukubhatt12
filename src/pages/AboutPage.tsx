@@ -3,6 +3,7 @@ import React from 'react';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
 import type { SiteSettings } from '../shared/types';
+import aboutStudioImg from '../assets/images/youthverse_about_studio_1798029019749.jpg';
 
 export const AboutPage: React.FC<{
   settings: SiteSettings;
@@ -28,10 +29,10 @@ export const AboutPage: React.FC<{
 
         <div className="mt-12 overflow-hidden rounded-2xl bg-[#080A0A]">
           <img
-            src="/src/assets/images/about_creative_team_1798024101526.jpg"
-            alt="YouthVerse multidisciplinary agency workspace"
+            src={aboutStudioImg}
+            alt="YouthVerse multidisciplinary engineering and design team"
             referrerPolicy="no-referrer"
-            className="h-[340px] w-full object-cover sm:h-[440px]"
+            className="h-[340px] w-full object-cover object-center sm:h-[440px]"
           />
         </div>
 

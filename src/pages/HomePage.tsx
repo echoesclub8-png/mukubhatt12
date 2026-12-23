@@ -7,6 +7,7 @@ import { apiRequest } from '../lib/api';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
 import type { BootstrapPayload, ProjectCategory } from '../shared/types';
+import heroVisual from '../assets/images/youthverse_hero_visual_1798028733292.jpg';
 
 interface HomePageProps {
   data: BootstrapPayload;
@@ -224,10 +225,10 @@ export const HomePage: React.FC<HomePageProps> = ({ data, onOpenQuote }) => {
           {/* Right studio composition + floating verified overview card */}
           <div className="relative min-h-[340px] overflow-hidden rounded-2xl bg-[#111111] lg:min-h-[480px]">
             <img
-              src="/src/assets/images/hero_agency_studio_1798024097309.jpg"
-              alt="YouthVerse digital agency studio desk"
+              src={heroVisual}
+              alt="YouthVerse digital solutions across web, tablet, and mobile"
               referrerPolicy="no-referrer"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080A0A]/80 via-[#080A0A]/15 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-[#080A0A]/88 p-5 text-white backdrop-blur-md">
