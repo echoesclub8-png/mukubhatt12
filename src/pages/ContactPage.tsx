@@ -1,5 +1,6 @@
 import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import React, { useState } from 'react';
+import { ScrollReveal } from '../components/MotionPrimitives';
 import { apiRequest } from '../lib/api';
 import { useSeo } from '../lib/seo';
 import type { ServiceItem, SiteSettings } from '../shared/types';
@@ -90,7 +91,7 @@ export const ContactPage: React.FC<{
                 href={directWa}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#080A0A] px-5 py-3 text-[14px] font-semibold text-[#B8F52A] hover:opacity-90"
+                className="yv-btn-sheen mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#080A0A] px-5 py-3 text-[14px] font-semibold text-[#B8F52A] hover:opacity-90"
               >
                 <MessageCircle className="h-4 w-4" />
                 Chat directly on WhatsApp
@@ -98,9 +99,10 @@ export const ContactPage: React.FC<{
             )}
           </div>
 
-          <div className="rounded-2xl border border-[#E7E7E4] bg-white p-7 sm:p-9">
-            {result ? (
-              <div className="py-10 text-center">
+          <ScrollReveal variant="right" delay={80}>
+            <div className="rounded-2xl border border-[#E7E7E4] bg-white p-7 sm:p-9">
+              {result ? (
+                <div className="yv-panel-swap py-10 text-center">
                 <CheckCircle2 className="mx-auto h-10 w-10 text-[#8FCB18]" />
                 <h2 className="mt-4 text-[24px] font-bold text-[#111111]">Message received</h2>
                 <p className="mx-auto mt-2 max-w-md text-[14px] text-[#666666]">{result.message}</p>
@@ -213,14 +215,15 @@ export const ContactPage: React.FC<{
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8F52A] px-6 py-3 text-[14px] font-semibold text-[#111111] hover:bg-[#8FCB18] disabled:opacity-50"
+                  className="yv-btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8F52A] px-6 py-3 text-[14px] font-semibold text-[#111111] hover:bg-[#8FCB18] disabled:opacity-50"
                 >
                   {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                   Submit Enquiry
                 </button>
               </form>
             )}
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

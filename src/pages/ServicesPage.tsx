@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
+import { ScrollReveal } from '../components/MotionPrimitives';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
@@ -48,38 +49,40 @@ export const ServicesPage: React.FC<{
           ))}
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((srv) => (
-            <div key={srv.id} className="flex flex-col justify-between rounded-2xl border border-[#E7E7E4] bg-white p-7">
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F5F3] text-[#111111]">
-                    <ServiceIcon name={srv.icon} className="h-5 w-5" />
+        <div key={filter} className="yv-panel-swap mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((srv, idx) => (
+            <ScrollReveal key={srv.id} delay={idx * 55}>
+              <div className="yv-card-lift group flex h-full flex-col justify-between rounded-2xl border border-[#E7E7E4] bg-white p-7 hover:border-[#111111]">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F5F3] text-[#111111] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#B8F52A]">
+                      <ServiceIcon name={srv.icon} className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-[12px] text-[#777777] tabular-nums">
+                      {srv.index} · {srv.category}
+                    </span>
                   </div>
-                  <span className="font-mono text-[12px] text-[#777777] tabular-nums">
-                    {srv.index} · {srv.category}
-                  </span>
+                  <h2 className="mt-5 text-[21px] font-bold text-[#111111]">{srv.title}</h2>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#666666]">{srv.shortDescription}</p>
+                  <div className="mt-4 text-[12px] text-[#777777]">
+                    {srv.startingFrom} <span aria-hidden="true">·</span> {srv.timeline}
+                  </div>
                 </div>
-                <h2 className="mt-5 text-[21px] font-bold text-[#111111]">{srv.title}</h2>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#666666]">{srv.shortDescription}</p>
-                <div className="mt-4 text-[12px] text-[#777777]">
-                  {srv.startingFrom} <span aria-hidden="true">·</span> {srv.timeline}
+                <div className="mt-6 flex items-center justify-between border-t border-[#E7E7E4] pt-4">
+                  <Link to={`/services/${srv.slug}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111111] hover:underline">
+                    View Details
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuote(srv.title)}
+                    className="text-[13px] font-medium text-[#555555] transition-colors hover:text-[#111111]"
+                  >
+                    Request Quote
+                  </button>
                 </div>
               </div>
-              <div className="mt-6 flex items-center justify-between border-t border-[#E7E7E4] pt-4">
-                <Link to={`/services/${srv.slug}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111111] hover:underline">
-                  View Details
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => onOpenQuote(srv.title)}
-                  className="text-[13px] font-medium text-[#555555] hover:text-[#111111]"
-                >
-                  Request Quote
-                </button>
-              </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>

@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ChatWidget } from './components/ChatWidget';
 import { Footer } from './components/Footer';
 import { LeadModal } from './components/LeadModal';
+import { ScrollProgressBar } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { apiRequest } from './lib/api';
 import { RouterProvider, useRouter } from './lib/router';
@@ -129,8 +130,9 @@ function AppShell() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F5F5F3]">
+      <ScrollProgressBar />
       <Navbar services={data.services} onOpenQuote={(s) => openQuote(s)} />
-      <main className="flex-1 yv-reveal" key={path}>
+      <main className="flex-1 yv-page-enter" key={path}>
         {page}
       </main>
       <Footer settings={data.settings} services={data.services} />

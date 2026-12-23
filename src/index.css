@@ -43,18 +43,484 @@
   font-variant-numeric: tabular-nums;
 }
 
-.yv-reveal {
-  animation: yvFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* ---------- Core GPU-Accelerated Motion System ---------- */
+
+.yv-reveal,
+.yv-page-enter {
+  animation: yvPageEnter 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes yvFadeUp {
+.yv-hero-in {
+  animation: yvHeroUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yv-hero-visual {
+  animation: yvHeroScale 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.yv-float-slow {
+  animation: yvFloat 7s ease-in-out infinite;
+}
+
+.yv-float-card {
+  animation: yvFloatCard 6s ease-in-out infinite;
+}
+
+.yv-ambient-glow {
+  animation: yvAmbient 8s ease-in-out infinite alternate;
+}
+
+.yv-dropdown-enter {
+  animation: yvDropdown 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: top center;
+}
+
+.yv-modal-backdrop {
+  animation: yvFadeOnly 0.2s ease-out both;
+}
+
+.yv-modal-enter {
+  animation: yvModalPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yv-chat-enter {
+  animation: yvChatPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: bottom right;
+}
+
+.yv-panel-swap {
+  animation: yvPanelSwap 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yv-accordion-body {
+  animation: yvAccordionOpen 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll-triggered reveals */
+.yv-scroll {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yv-scroll-up {
+  transform: translate3d(0, 26px, 0);
+}
+
+.yv-scroll-left {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.yv-scroll-right {
+  transform: translate3d(24px, 0, 0);
+}
+
+.yv-scroll-scale {
+  transform: scale3d(0.95, 0.95, 1) translate3d(0, 14px, 0);
+}
+
+.yv-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+/* Tactile button sheen sweep */
+.yv-btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.yv-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.yv-btn-sheen:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -12px rgba(8, 10, 10, 0.38);
+}
+
+.yv-btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+.yv-btn-sheen:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Smooth hover lift for cards */
+.yv-card-lift {
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yv-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -26px rgba(8, 10, 10, 0.22);
+}
+
+.yv-card-lift-dark {
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yv-card-lift-dark:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 48px -24px rgba(184, 245, 42, 0.16);
+}
+
+/* Smooth nav link underline */
+.yv-nav-link {
+  position: relative;
+}
+
+.yv-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background: #111111;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yv-nav-link:hover::after,
+.yv-nav-link-active::after {
+  transform: scaleX(1);
+}
+
+/* Seamless editorial marquee */
+.yv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: yvMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.yv-marquee-wrap:hover .yv-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Keyframes */
+@keyframes yvPageEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yvHeroUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yvHeroScale {
+  from {
+    opacity: 0;
+    transform: scale3d(0.96, 0.96, 1) translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yvFloat {
+  0%,
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes yvFloatCard {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes yvAmbient {
+  from {
+    opacity: 0.16;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.3;
+    transform: scale(1.08) translate3d(-10px, 8px, 0);
+  }
+}
+
+@keyframes yvDropdown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yvFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes yvModalPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yvChatPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes yvPanelSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yvAccordionOpen {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yvMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- Animated Talking Robot ---------- */
+
+.yv-robot-float {
+  animation: yvRobotFloat 4.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.yv-robot-head {
+  animation: yvRobotHead 5.4s ease-in-out infinite;
+  transform-origin: 180px 148px;
+}
+
+.yv-robot-head-talking {
+  animation: yvRobotHeadTalk 0.65s ease-in-out infinite;
+  transform-origin: 180px 148px;
+}
+
+.yv-robot-arm-wave {
+  animation: yvRobotWave 2.2s ease-in-out infinite;
+  transform-origin: 256px 206px;
+}
+
+.yv-robot-arm-talk {
+  animation: yvRobotWaveTalk 0.85s ease-in-out infinite;
+  transform-origin: 256px 206px;
+}
+
+.yv-robot-arm-left {
+  animation: yvRobotArmLeft 3.8s ease-in-out infinite;
+  transform-origin: 104px 206px;
+}
+
+.yv-robot-eye-blink {
+  animation: yvRobotBlink 4.8s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.yv-robot-shadow {
+  animation: yvRobotShadow 4.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.yv-robot-antenna-ping {
+  animation: yvAntennaPing 1.9s ease-out infinite;
+  transform-origin: 180px 44px;
+}
+
+.yv-eq-bar {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: yvEqBounce 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes yvRobotFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes yvRobotHead {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-1.6deg);
+  }
+  70% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes yvRobotHeadTalk {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes yvRobotWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-22deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(-24deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes yvRobotWaveTalk {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+}
+
+@keyframes yvRobotArmLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes yvRobotBlink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes yvRobotShadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleX(0.84);
+    opacity: 0.28;
+  }
+}
+
+@keyframes yvAntennaPing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes yvEqBounce {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1.2);
   }
 }
 
@@ -62,7 +528,35 @@
   html {
     scroll-behavior: auto;
   }
-  .yv-reveal {
-    animation: none;
+  .yv-reveal,
+  .yv-page-enter,
+  .yv-hero-in,
+  .yv-hero-visual,
+  .yv-float-slow,
+  .yv-float-card,
+  .yv-ambient-glow,
+  .yv-dropdown-enter,
+  .yv-modal-backdrop,
+  .yv-modal-enter,
+  .yv-chat-enter,
+  .yv-panel-swap,
+  .yv-accordion-body,
+  .yv-marquee-track,
+  .yv-robot-float,
+  .yv-robot-head,
+  .yv-robot-head-talking,
+  .yv-robot-arm-wave,
+  .yv-robot-arm-talk,
+  .yv-robot-arm-left,
+  .yv-robot-eye-blink,
+  .yv-robot-shadow,
+  .yv-robot-antenna-ping,
+  .yv-eq-bar {
+    animation: none !important;
+  }
+  .yv-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

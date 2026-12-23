@@ -60,7 +60,7 @@ export const ChatWidget: React.FC = () => {
         <div
           role="dialog"
           aria-label="YouthVerse Assistant"
-          className="mb-3 flex h-[480px] w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[#E7E7E4] bg-white shadow-[0_24px_60px_-20px_rgba(8,10,10,0.3)]"
+          className="yv-chat-enter mb-3 flex h-[480px] w-[min(360px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[#E7E7E4] bg-white shadow-[0_24px_60px_-20px_rgba(8,10,10,0.3)]"
         >
           <div className="flex items-center justify-between bg-[#080A0A] px-4 py-3.5 text-white">
             <div>
@@ -81,7 +81,7 @@ export const ChatWidget: React.FC = () => {
 
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#F5F5F3] p-4">
             {messages.map((m, idx) => (
-              <div key={idx} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div key={idx} className={`yv-panel-swap flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap ${
                     m.role === 'user'
@@ -149,7 +149,7 @@ export const ChatWidget: React.FC = () => {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#080A0A] px-4 text-[13px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(8,10,10,0.45)] transition-transform hover:-translate-y-0.5"
+        className="yv-btn-sheen inline-flex h-12 items-center gap-2 rounded-xl bg-[#080A0A] px-4 text-[13px] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(8,10,10,0.45)]"
       >
         <MessageSquare className="h-4 w-4 text-[#B8F52A]" />
         <span className="whitespace-nowrap">{open ? 'Close Chat' : 'Ask YouthVerse'}</span>

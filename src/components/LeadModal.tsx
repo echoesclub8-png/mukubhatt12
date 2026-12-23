@@ -77,12 +77,12 @@ export const LeadModal: React.FC<LeadModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080A0A]/65 p-4 backdrop-blur-sm">
+    <div className="yv-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#080A0A]/65 p-4 backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
         aria-label={defaultType}
-        className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E7E7E4] bg-white p-6 sm:p-8"
+        className="yv-modal-enter relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E7E7E4] bg-white p-6 sm:p-8"
       >
         <button
           type="button"

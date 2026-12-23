@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ services, onOpenQuote }) => {
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openDropdown === 'services' ? 'rotate-180' : ''}`} />
             </button>
             {openDropdown === 'services' && (
-              <div className="absolute left-1/2 top-full mt-2 w-[540px] -translate-x-1/2 rounded-2xl border border-[#E7E7E4] bg-white p-5 shadow-[0_18px_40px_-16px_rgba(8,10,10,0.14)]">
+              <div className="yv-dropdown-enter absolute left-1/2 top-full mt-2 w-[540px] -translate-x-1/2 rounded-2xl border border-[#E7E7E4] bg-white p-5 shadow-[0_18px_40px_-16px_rgba(8,10,10,0.14)]">
                 <div className="mb-3 flex items-center justify-between border-b border-[#E7E7E4] pb-2.5">
                   <span className="text-[12px] font-medium text-[#777777]">Core capabilities</span>
                   <Link to="/services" className="text-[12px] font-semibold text-[#111111] hover:underline">
@@ -130,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ services, onOpenQuote }) => {
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openDropdown === 'agency' ? 'rotate-180' : ''}`} />
             </button>
             {openDropdown === 'agency' && (
-              <div className="absolute left-0 top-full mt-2 w-[260px] rounded-2xl border border-[#E7E7E4] bg-white p-2.5 shadow-[0_18px_40px_-16px_rgba(8,10,10,0.14)]">
+              <div className="yv-dropdown-enter absolute left-0 top-full mt-2 w-[260px] rounded-2xl border border-[#E7E7E4] bg-white p-2.5 shadow-[0_18px_40px_-16px_rgba(8,10,10,0.14)]">
                 <Link to="/about" className="block rounded-xl px-3.5 py-2.5 hover:bg-[#F5F5F3]">
                   <div className="text-[13px] font-semibold text-[#111111]">About YouthVerse</div>
                   <div className="text-[12px] text-[#777777]">Mission, values & approach</div>
@@ -158,8 +158,8 @@ export const Navbar: React.FC<NavbarProps> = ({ services, onOpenQuote }) => {
 
           <Link
             to="/case-studies"
-            className={`py-2 whitespace-nowrap shrink-0 transition-colors hover:text-[#111111] ${
-              path.startsWith('/case-studies') ? 'text-[#111111] font-semibold' : ''
+            className={`yv-nav-link py-2 whitespace-nowrap shrink-0 transition-colors hover:text-[#111111] ${
+              path.startsWith('/case-studies') ? 'yv-nav-link-active text-[#111111] font-semibold' : ''
             }`}
           >
             Case Studies
@@ -179,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({ services, onOpenQuote }) => {
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openDropdown === 'resources' ? 'rotate-180' : ''}`} />
             </button>
             {openDropdown === 'resources' && (
-              <div className="absolute left-0 top-full mt-2 w-[240px] rounded-2xl border border-[#E7E7E4] bg-white p-2.5 shadow-[0_18px_40px_-16px_rgba(8,10,10,0.14)]">
+              <div className="yv-dropdown-enter absolute left-0 top-full mt-2 w-[240px] rounded-2xl border border-[#E7E7E4] bg-white p-2.5 shadow-[0_18px_40px_-16px_rgba(8,10,10,0.14)]">
                 <Link to="/blog" className="block rounded-xl px-3.5 py-2.5 hover:bg-[#F5F5F3]">
                   <div className="text-[13px] font-semibold text-[#111111]">Blog & Insights</div>
                   <div className="text-[12px] text-[#777777]">SEO, web & growth notes</div>
@@ -200,8 +200,8 @@ export const Navbar: React.FC<NavbarProps> = ({ services, onOpenQuote }) => {
 
           <Link
             to="/contact"
-            className={`py-2 whitespace-nowrap shrink-0 transition-colors hover:text-[#111111] ${
-              path === '/contact' ? 'text-[#111111] font-semibold' : ''
+            className={`yv-nav-link py-2 whitespace-nowrap shrink-0 transition-colors hover:text-[#111111] ${
+              path === '/contact' ? 'yv-nav-link-active text-[#111111] font-semibold' : ''
             }`}
           >
             Contact
@@ -213,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({ services, onOpenQuote }) => {
           <button
             type="button"
             onClick={() => onOpenQuote('General Consultation')}
-            className="hidden sm:inline-flex items-center justify-center rounded-xl bg-[#B8F52A] px-5 py-2.5 text-[13px] font-semibold text-[#111111] transition-colors hover:bg-[#8FCB18] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+            className="yv-btn-sheen hidden sm:inline-flex items-center justify-center rounded-xl bg-[#B8F52A] px-5 py-2.5 text-[13px] font-semibold text-[#111111] hover:bg-[#8FCB18] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
           >
             Get Started
           </button>
@@ -230,7 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({ services, onOpenQuote }) => {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E7E7E4] bg-white px-5 pb-6 pt-4 lg:hidden">
+        <div className="yv-dropdown-enter border-t border-[#E7E7E4] bg-white px-5 pb-6 pt-4 lg:hidden">
           <div className="grid gap-1">
             {[
               { label: 'Home', to: '/' },

@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
+import { ScrollReveal } from '../components/MotionPrimitives';
 import { ProjectVisual } from '../components/ProjectVisual';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
@@ -125,7 +126,7 @@ export const CaseStudiesPage: React.FC<{
               <button
                 type="button"
                 onClick={() => onOpenQuote(activeProject.category)}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8F52A] px-5 py-3 text-[13px] font-semibold text-[#111111] hover:bg-[#8FCB18]"
+                className="yv-btn-sheen mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8F52A] px-5 py-3 text-[13px] font-semibold text-[#111111] hover:bg-[#8FCB18]"
               >
                 Discuss a Similar Build
                 <ArrowRight className="h-4 w-4" />
@@ -167,26 +168,27 @@ export const CaseStudiesPage: React.FC<{
           ))}
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <Link
-              key={project.id}
-              to={`/case-studies/${project.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#101313] p-5 transition-colors hover:border-[#B8F52A]/60"
-            >
-              <div>
-                <ProjectVisual project={project} />
-                <div className="mt-5 text-[12px] text-[#A3A3A0]">
-                  {project.category} · {project.year}
-                  {project.isBlueprint && <span className="text-[#B8F52A]"> · Studio Blueprint</span>}
+        <div key={filter} className="yv-panel-swap mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project, idx) => (
+            <ScrollReveal key={project.id} delay={idx * 65}>
+              <Link
+                to={`/case-studies/${project.slug}`}
+                className="yv-card-lift-dark group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#101313] p-5 hover:border-[#B8F52A]/60"
+              >
+                <div>
+                  <ProjectVisual project={project} />
+                  <div className="mt-5 text-[12px] text-[#A3A3A0]">
+                    {project.category} · {project.year}
+                    {project.isBlueprint && <span className="text-[#B8F52A]"> · Studio Blueprint</span>}
+                  </div>
+                  <h2 className="mt-2 text-[20px] font-bold text-white">{project.title}</h2>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#A3A3A0]">{project.summary}</p>
                 </div>
-                <h2 className="mt-2 text-[20px] font-bold text-white">{project.title}</h2>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#A3A3A0]">{project.summary}</p>
-              </div>
-              <div className="mt-6 inline-flex items-center gap-1.5 border-t border-white/10 pt-4 text-[13px] font-semibold text-white group-hover:text-[#B8F52A]">
-                View Case Study <ArrowRight className="h-3.5 w-3.5" />
-              </div>
-            </Link>
+                <div className="mt-6 inline-flex items-center gap-1.5 border-t border-white/10 pt-4 text-[13px] font-semibold text-white group-hover:text-[#B8F52A]">
+                  View Case Study <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>

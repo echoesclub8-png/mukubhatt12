@@ -1,5 +1,37 @@
 import React, { useState } from 'react';
 import type { ProjectItem } from '../shared/types';
+import serviceBrandingIdentity from '../assets/images/service_branding_identity_1798030015176.jpg';
+import serviceDigitalMarketing from '../assets/images/service_digital_marketing_1798030014385.jpg';
+import serviceSeoArchitecture from '../assets/images/service_seo_architecture_1798030016161.jpg';
+import serviceUiuxWorkspace from '../assets/images/service_uiux_workspace_1798030016249.jpg';
+import serviceWebPlatform from '../assets/images/service_web_platform_1798030013415.jpg';
+
+const BUNDLED_PROJECT_IMAGES: Record<string, string> = {
+  'prj-commerce-blueprint': serviceWebPlatform,
+  'prj-brand-system-blueprint': serviceBrandingIdentity,
+  'prj-growth-analytics-blueprint': serviceDigitalMarketing,
+  'prj-portal-ux-blueprint': serviceUiuxWorkspace,
+  'prj-seo-architecture-blueprint': serviceSeoArchitecture,
+};
+
+const KNOWN_SEED_IMAGE_PATHS = new Set([
+  '/src/assets/images/project_web_platform_1798024098791.jpg',
+  '/src/assets/images/project_brand_identity_1798024099257.jpg',
+  '/src/assets/images/project_analytics_growth_1798024100789.jpg',
+  '/src/assets/images/service_web_platform_1798030013415.jpg',
+  '/src/assets/images/service_branding_identity_1798030015176.jpg',
+  '/src/assets/images/service_digital_marketing_1798030014385.jpg',
+  '/src/assets/images/service_uiux_workspace_1798030016249.jpg',
+  '/src/assets/images/service_seo_architecture_1798030016161.jpg',
+]);
+
+function resolveProjectImage(project: ProjectItem): string {
+  const raw = project.imageUrl?.trim() || '';
+  if (raw && !KNOWN_SEED_IMAGE_PATHS.has(raw)) {
+    return raw;
+  }
+  return BUNDLED_PROJECT_IMAGES[project.id] || raw;
+}
 
 interface ProjectVisualProps {
   project: ProjectItem;
@@ -11,12 +43,13 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({
   aspectClass = 'aspect-[4/3]',
 }) => {
   const [failed, setFailed] = useState(false);
+  const src = resolveProjectImage(project);
 
-  if (project.imageUrl && !failed) {
+  if (src && !failed) {
     return (
       <div className={`relative w-full overflow-hidden rounded-xl bg-[#141717] ${aspectClass}`}>
         <img
-          src={project.imageUrl}
+          src={src}
           alt={project.title}
           loading="lazy"
           referrerPolicy="no-referrer"

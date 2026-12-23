@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import React from 'react';
+import { ScrollReveal } from './MotionPrimitives';
 import { Link } from '../lib/router';
 import type { ServiceItem, SiteSettings } from '../shared/types';
 
@@ -17,7 +18,8 @@ export const Footer: React.FC<FooterProps> = ({ settings, services }) => {
   return (
     <footer className="bg-[#080A0A] text-white">
       <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_0.9fr_1fr_1.1fr]">
+        <ScrollReveal>
+          <div className="grid gap-12 lg:grid-cols-[1.4fr_0.9fr_1fr_1.1fr]">
           <div>
             <Link
               to="/"
@@ -113,13 +115,14 @@ export const Footer: React.FC<FooterProps> = ({ settings, services }) => {
             <div className="mt-6">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center rounded-xl bg-[#B8F52A] px-5 py-2.5 text-[13px] font-semibold text-[#111111] transition-colors hover:bg-[#8FCB18]"
+                className="yv-btn-sheen inline-flex items-center justify-center rounded-xl bg-[#B8F52A] px-5 py-2.5 text-[13px] font-semibold text-[#111111] transition-colors hover:bg-[#8FCB18]"
               >
                 Start a Conversation
               </Link>
             </div>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-[13px] text-[#8F8F8B] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {settings.agencyName}. All rights reserved.</p>

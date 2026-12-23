@@ -49,15 +49,15 @@ export const FaqPage: React.FC<{ faqs: FaqItem[] }> = ({ faqs }) => {
                   type="button"
                   onClick={() => setOpenId(isOpen ? '' : faq.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#FAFAF8]"
                 >
                   <div>
                     <div className="text-[11px] font-medium text-[#777777]">{faq.category}</div>
                     <div className="mt-0.5 text-[15px] font-semibold text-[#111111]">{faq.question}</div>
                   </div>
-                  <ChevronDown className={`h-4 w-4 shrink-0 text-[#777777] transition-transform ${isOpen ? 'rotate-180 text-[#111111]' : ''}`} />
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-[#777777] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#111111]' : ''}`} />
                 </button>
-                {isOpen && <div className="px-6 pb-5 text-[14px] leading-relaxed text-[#666666]">{faq.answer}</div>}
+                {isOpen && <div className="yv-accordion-body px-6 pb-5 text-[14px] leading-relaxed text-[#666666]">{faq.answer}</div>}
               </div>
             );
           })}

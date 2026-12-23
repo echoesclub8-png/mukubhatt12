@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
+import { ScrollReveal } from '../components/MotionPrimitives';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
 import type { BlogPost } from '../shared/types';
@@ -102,29 +103,30 @@ export const BlogPage: React.FC<{ posts: BlogPost[]; slug?: string }> = ({ posts
           ))}
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((post) => (
-            <Link
-              key={post.id}
-              to={`/blog/${post.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-[#E7E7E4] bg-white p-7 transition-colors hover:border-[#111111]"
-            >
-              <div>
-                <div className="text-[12px] text-[#777777]">
-                  {post.topic} · {post.readTime}
+        <div key={topic} className="yv-panel-swap mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((post, idx) => (
+            <ScrollReveal key={post.id} delay={idx * 60}>
+              <Link
+                to={`/blog/${post.slug}`}
+                className="yv-card-lift group flex h-full flex-col justify-between rounded-2xl border border-[#E7E7E4] bg-white p-7 hover:border-[#111111]"
+              >
+                <div>
+                  <div className="text-[12px] text-[#777777]">
+                    {post.topic} · {post.readTime}
+                  </div>
+                  <h2 className="mt-3 text-[20px] font-bold leading-snug text-[#111111] group-hover:underline">
+                    {post.title}
+                  </h2>
+                  <p className="mt-2.5 text-[14px] leading-relaxed text-[#666666]">{post.excerpt}</p>
                 </div>
-                <h2 className="mt-3 text-[20px] font-bold leading-snug text-[#111111] group-hover:underline">
-                  {post.title}
-                </h2>
-                <p className="mt-2.5 text-[14px] leading-relaxed text-[#666666]">{post.excerpt}</p>
-              </div>
-              <div className="mt-6 flex items-center justify-between border-t border-[#E7E7E4] pt-4 text-[12px] text-[#777777]">
-                <span className="tabular-nums">{post.publishedAt}</span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#111111]">
-                  Read <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </Link>
+                <div className="mt-6 flex items-center justify-between border-t border-[#E7E7E4] pt-4 text-[12px] text-[#777777]">
+                  <span className="tabular-nums">{post.publishedAt}</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#111111]">
+                    Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>

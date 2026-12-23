@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import React from 'react';
+import { ScrollReveal } from '../components/MotionPrimitives';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
@@ -52,27 +53,31 @@ export const ServiceDetailPage: React.FC<{
             </h1>
             <p className="mt-5 text-[16px] leading-[1.7] text-[#444444]">{service.description}</p>
 
-            <div className="mt-10 rounded-2xl border border-[#E7E7E4] bg-white p-7">
-              <h2 className="text-[20px] font-bold text-[#111111]">What is included</h2>
-              <ul className="mt-4 space-y-3">
-                {service.deliverables.map((d) => (
-                  <li key={d} className="flex items-start gap-3 text-[15px] text-[#333333]">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#8FCB18]" />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ScrollReveal>
+              <div className="mt-10 rounded-2xl border border-[#E7E7E4] bg-white p-7">
+                <h2 className="text-[20px] font-bold text-[#111111]">What is included</h2>
+                <ul className="mt-4 space-y-3">
+                  {service.deliverables.map((d) => (
+                    <li key={d} className="flex items-start gap-3 text-[15px] text-[#333333]">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#8FCB18]" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
 
             <div className="mt-8">
               <h2 className="text-[20px] font-bold text-[#111111]">Delivery Steps</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {service.process.map((p, i) => (
-                  <div key={p.step} className="rounded-2xl border border-[#E7E7E4] bg-white p-5">
-                    <div className="font-mono text-[12px] text-[#777777]">0{i + 1}.</div>
-                    <h3 className="mt-1.5 text-[16px] font-bold text-[#111111]">{p.step}</h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#666666]">{p.detail}</p>
-                  </div>
+                  <ScrollReveal key={p.step} delay={i * 60}>
+                    <div className="yv-card-lift h-full rounded-2xl border border-[#E7E7E4] bg-white p-5">
+                      <div className="font-mono text-[12px] text-[#777777]">0{i + 1}.</div>
+                      <h3 className="mt-1.5 text-[16px] font-bold text-[#111111]">{p.step}</h3>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#666666]">{p.detail}</p>
+                    </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
@@ -80,11 +85,13 @@ export const ServiceDetailPage: React.FC<{
             {service.faqs.length > 0 && (
               <div className="mt-8 space-y-3">
                 <h2 className="text-[20px] font-bold text-[#111111]">Service FAQs</h2>
-                {service.faqs.map((f) => (
-                  <div key={f.question} className="rounded-2xl border border-[#E7E7E4] bg-white p-5">
-                    <h3 className="text-[15px] font-semibold text-[#111111]">{f.question}</h3>
-                    <p className="mt-1.5 text-[14px] text-[#666666]">{f.answer}</p>
-                  </div>
+                {service.faqs.map((f, i) => (
+                  <ScrollReveal key={f.question} delay={i * 55}>
+                    <div className="yv-card-lift rounded-2xl border border-[#E7E7E4] bg-white p-5">
+                      <h3 className="text-[15px] font-semibold text-[#111111]">{f.question}</h3>
+                      <p className="mt-1.5 text-[14px] text-[#666666]">{f.answer}</p>
+                    </div>
+                  </ScrollReveal>
                 ))}
               </div>
             )}
@@ -115,7 +122,7 @@ export const ServiceDetailPage: React.FC<{
               <button
                 type="button"
                 onClick={() => onOpenQuote(service.title, 'Custom Quote')}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8F52A] px-5 py-3 text-[13px] font-semibold text-[#111111] hover:bg-[#8FCB18]"
+                className="yv-btn-sheen mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8F52A] px-5 py-3 text-[13px] font-semibold text-[#111111] hover:bg-[#8FCB18]"
               >
                 Request Custom Quote
                 <ArrowRight className="h-4 w-4" />
