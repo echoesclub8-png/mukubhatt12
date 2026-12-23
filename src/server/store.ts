@@ -55,7 +55,9 @@ export interface YouthVerseDatabase {
   supportTickets: SupportTicket[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env['VERCEL']
+  ? path.resolve('/tmp', 'youthverse-data')
+  : path.resolve(process.cwd(), 'data');
 const DATA_FILE = path.resolve(DATA_DIR, 'youthverse-store.json');
 
 function createInitialDb(): YouthVerseDatabase {
