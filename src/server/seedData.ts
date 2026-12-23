@@ -10,9 +10,9 @@ import type {
 export const DEFAULT_SETTINGS: SiteSettings = {
   agencyName: 'YouthVerse',
   tagline: 'Technology & Digital Solutions',
-  email: 'hello@youthverse.digital',
-  phone: '+1 (555) 014-8920',
-  whatsappNumber: '15550148920',
+  email: 'bhattg805@gmail.com',
+  phone: '+91 8795005604',
+  whatsappNumber: '918795005604',
   address: 'Digital-First Studio · Serving Global Clients',
   heroHeadline: 'Stay Ahead of the Curve with Future-Ready Digital Solutions.',
   heroSubheadline:
