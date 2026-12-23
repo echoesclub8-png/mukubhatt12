@@ -8,7 +8,9 @@ import { apiRequest } from '../lib/api';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
 import type { BootstrapPayload, ProjectCategory } from '../shared/types';
+import { Bot, Sparkles } from 'lucide-react';
 import { YouthVerseRobot } from '../components/YouthVerseRobot';
+import servicesLimeBanner from '../assets/images/youthverse_services_lime_1798032214130.jpg';
 
 interface HomePageProps {
   data: BootstrapPayload;
@@ -115,6 +117,7 @@ export const HomePage: React.FC<HomePageProps> = ({ data, onOpenQuote }) => {
   const [projectFilter, setProjectFilter] = useState<'All Work' | ProjectCategory>('All Work');
   const [openFaqId, setOpenFaqId] = useState<string>(faqs[0]?.id || '');
   const [slideIdx, setSlideIdx] = useState(0);
+  const [heroVisualMode, setHeroVisualMode] = useState<'banner' | 'robot'>('banner');
 
   // Genuine client review submission form state
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -235,13 +238,51 @@ export const HomePage: React.FC<HomePageProps> = ({ data, onOpenQuote }) => {
             </div>
           </div>
 
-          {/* Right large animated talking robot guide */}
-          <div className="relative min-h-[500px] lg:min-h-[560px]">
+          {/* Right hero showcase: recolored YouthVerse Services banner + YV-BOT toggle */}
+          <div className="relative min-h-[400px] lg:min-h-[480px]">
             <div
               aria-hidden="true"
               className="yv-ambient-glow pointer-events-none absolute -right-8 -top-8 h-56 w-56 rounded-full bg-[#B8F52A] blur-[76px]"
             />
-            <YouthVerseRobot data={data} onOpenQuote={onOpenQuote} />
+            {heroVisualMode === 'robot' ? (
+              <div className="relative h-full">
+                <button
+                  type="button"
+                  onClick={() => setHeroVisualMode('banner')}
+                  className="mb-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#E7E7E4] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#111111] transition-colors hover:border-[#111111]"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#8FCB18]" />
+                  Back to Services Visual
+                </button>
+                <YouthVerseRobot data={data} onOpenQuote={onOpenQuote} />
+              </div>
+            ) : (
+              <div className="yv-hero-visual relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#080A0A] p-3 text-white shadow-[0_24px_60px_-28px_rgba(8,10,10,0.45)] sm:p-4">
+                <div className="flex flex-1 items-center justify-center overflow-hidden rounded-xl bg-[#080A0A]">
+                  <img
+                    src={servicesLimeBanner}
+                    alt="YouthVerse Technology & Digital Solutions — Web Development, Digital Marketing, SEO, and Branding"
+                    referrerPolicy="no-referrer"
+                    className="h-auto max-h-[420px] w-full rounded-xl object-contain transition-transform duration-500 ease-out hover:scale-[1.015]"
+                  />
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#101414] px-4 py-3">
+                  <div className="text-[12px] text-[#C8C8C4]">
+                    <span className="font-semibold text-[#B8F52A]">YouthVerse Studio</span>
+                    <span className="mx-1.5 text-white/30">·</span>
+                    <span>Web · Marketing · SEO · Branding</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setHeroVisualMode('robot')}
+                    className="yv-btn-sheen inline-flex items-center gap-1.5 rounded-lg bg-[#B8F52A] px-3 py-1.5 text-[12px] font-semibold text-[#111111] hover:bg-[#8FCB18]"
+                  >
+                    <Bot className="h-3.5 w-3.5" />
+                    Talk to YV-BOT
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
